@@ -134,9 +134,13 @@ Then, in the Fabric portal (full steps in **[docs/WALKTHROUGH.md](docs/WALKTHROU
 
 ---
 
-## 🖼️ Proof it ran
+## 🖼️ Built in Fabric
 
-See **[docs/WALKTHROUGH.md](docs/WALKTHROUGH.md)** for the annotated, screenshot-by-screenshot build.
+![The solution in Microsoft Fabric](docs/img/workspace.png)
+
+*The **Fabric Analytics E2E** workspace on a Fabric trial capacity — the `build_medallion` PySpark notebook, the `SalesLakehouse` (OneLake), and its auto-provisioned SQL analytics endpoint.*
+
+The bronze → silver → gold logic lives in [`notebooks/build_medallion.ipynb`](notebooks/build_medallion.ipynb) (GitHub renders it inline). The **Direct Lake semantic model, Power BI report, and Data Activator alert** are built on top of the two `gold` tables — the annotated, step-by-step build is in **[docs/WALKTHROUGH.md](docs/WALKTHROUGH.md)**.
 
 ---
 

@@ -25,7 +25,7 @@ Fabric portal → **Workspaces → New workspace** → name it (e.g. *Fabric Ana
 
 > The workspace's **License mode** must be *Fabric Trial* or *Fabric capacity* — a Pro/PPU workspace can't host a lakehouse.
 
-📸 `docs/img/workspace.png`
+![The Fabric Analytics E2E workspace](img/workspace.png)
 
 ---
 
