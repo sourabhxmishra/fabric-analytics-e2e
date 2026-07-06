@@ -1,0 +1,16 @@
+product_id,product_name,category,unit_price,stock_qty,reorder_level
+P-001,Wireless Mouse,Accessories,25.0,120,40
+P-002,Mechanical Keyboard,Accessories,80.0,35,40
+P-003,USB-C Hub,Accessories,45.0,18,25
+P-004,"27"" Monitor",Displays,220.0,60,20
+P-005,"34"" Ultrawide",Displays,480.0,12,15
+P-006,Laptop Stand,Accessories,35.0,200,50
+P-007,Noise-Cancel Headphones,Audio,180.0,28,30
+P-008,Webcam 1080p,Audio,60.0,75,30
+P-009,Desk Lamp,Office,40.0,90,25
+P-010,Ergo Chair,Office,320.0,8,10
+P-011,Standing Desk,Office,540.0,15,12
+P-012,SSD 1TB,Storage,110.0,140,40
+P-013,SSD 2TB,Storage,190.0,22,30
+P-014,Docking Station,Accessories,150.0,19,25
+P-015,4K Monitor,Displays,650.0,9,10

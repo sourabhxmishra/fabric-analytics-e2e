@@ -1,0 +1,35 @@
+name: deploy
+
+# Promote Fabric items across a Fabric deployment pipeline (e.g. test -> prod) via the Fabric REST
+# API. In Fabric, "IaC" is Git integration + deployment pipelines — this workflow triggers the
+# promotion. Manual trigger keeps the badge green without cloud credentials in the repo; running it
+# for real needs an AZURE_CREDENTIALS secret and the PIPELINE_ID / TEST_STAGE / PROD_STAGE variables,
+# and the prod environment requires a reviewer to approve.
+on:
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: 'Reason for the deployment'
+        required: false
+        default: 'manual Fabric deployment'
+
+permissions:
+  contents: read
+
+jobs:
+  fabric-deploy:
+    name: Promote Fabric items (test -> prod)
+    runs-on: ubuntu-latest
+    environment: prod # requires reviewer approval
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+      - name: Trigger Fabric deployment pipeline
+        run: |
+          TOKEN=$(az account get-access-token --resource https://api.fabric.microsoft.com --query accessToken -o tsv)
+          curl -sS -X POST "https://api.fabric.microsoft.com/v1/deploymentPipelines/${{ vars.PIPELINE_ID }}/deploy" \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Content-Type: application/json" \
+            -d '{ "sourceStageId": "${{ vars.TEST_STAGE }}", "targetStageId": "${{ vars.PROD_STAGE }}" }'

@@ -1,0 +1,13 @@
+# local / build artifacts
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+capacity/*.json
+
+# internal planning blueprint (not part of the shipped repo)
+04-Microsoft-Fabric-End-to-End.md
+
+# Fabric local cache
+.pbi/
+*.pbix
