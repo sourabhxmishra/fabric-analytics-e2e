@@ -146,7 +146,15 @@ The medallion + **Direct Lake** model, built live on a Fabric trial capacity and
 
 ![Direct Lake semantic model over the gold tables](docs/img/semantic-model.png)
 
-The `low_stock` flag on `product_stock` is exactly what the **Data Activator** alert watches, and `sales_by_category` drives the report's trend visuals. The bronze → silver → gold logic lives in [`notebooks/build_medallion.ipynb`](notebooks/build_medallion.ipynb) (GitHub renders it inline); the annotated build is in **[docs/WALKTHROUGH.md](docs/WALKTHROUGH.md)**.
+**📊 Power BI report** — auto-generated over the Direct Lake model: a revenue trend, revenue by category, and sales KPIs, all on live data:
+
+![Power BI report over the Direct Lake model](docs/img/report.png)
+
+**🔔 Data Activator** — an alert wired straight from the report into a **Power BI Activator** (Reflex) item, so a change in the monitored measure fires a Teams notification:
+
+![Data Activator alert stored in a Power BI Activator item](docs/img/data-activator.png)
+
+`sales_by_category` drives the report's trend visuals, and `product_stock.low_stock` (**8** flagged items) is modeled for the same alert pattern. The bronze → silver → gold logic lives in [`notebooks/build_medallion.ipynb`](notebooks/build_medallion.ipynb) (GitHub renders it inline); the annotated build is in **[docs/WALKTHROUGH.md](docs/WALKTHROUGH.md)**.
 
 > **A note on the ingestion path (kept honest).** The medallion transforms are authored in PySpark in the notebook. While building this live, the trial capacity's **Spark pool was throttled** (`TooManyRequestsForCapacity`), so the gold marts were materialized into OneLake through a Fabric **Warehouse** using **non-Spark T-SQL** — `CREATE TABLE AS SELECT * FROM OPENROWSET(...)` over the generated Parquet — which lands the *same* Delta tables the Direct Lake model reads. The data, the model, and the numbers above are all real and live.
 
