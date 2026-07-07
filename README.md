@@ -134,13 +134,21 @@ Then, in the Fabric portal (full steps in **[docs/WALKTHROUGH.md](docs/WALKTHROU
 
 ---
 
-## 🖼️ Built in Fabric
+## 🖼️ Live proof
 
-![The solution in Microsoft Fabric](docs/img/workspace.png)
+The medallion + **Direct Lake** model, built live on a Fabric trial capacity and materialized into **OneLake**.
 
-*The **Fabric Analytics E2E** workspace on a Fabric trial capacity — the `build_medallion` PySpark notebook, the `SalesLakehouse` (OneLake), and its auto-provisioned SQL analytics endpoint.*
+**🥇 Gold marts in OneLake** — `sales_by_category` (48 rows) and `product_stock` (15 products, **8 low-stock**), queried live:
 
-The bronze → silver → gold logic lives in [`notebooks/build_medallion.ipynb`](notebooks/build_medallion.ipynb) (GitHub renders it inline). The **Direct Lake semantic model, Power BI report, and Data Activator alert** are built on top of the two `gold` tables — the annotated, step-by-step build is in **[docs/WALKTHROUGH.md](docs/WALKTHROUGH.md)**.
+![Gold marts materialized in OneLake](docs/img/gold-counts.png)
+
+**🧠 Direct Lake semantic model** (`SalesModel`) over the two gold tables — Import-like speed on live data, no refresh window:
+
+![Direct Lake semantic model over the gold tables](docs/img/semantic-model.png)
+
+The `low_stock` flag on `product_stock` is exactly what the **Data Activator** alert watches, and `sales_by_category` drives the report's trend visuals. The bronze → silver → gold logic lives in [`notebooks/build_medallion.ipynb`](notebooks/build_medallion.ipynb) (GitHub renders it inline); the annotated build is in **[docs/WALKTHROUGH.md](docs/WALKTHROUGH.md)**.
+
+> **A note on the ingestion path (kept honest).** The medallion transforms are authored in PySpark in the notebook. While building this live, the trial capacity's **Spark pool was throttled** (`TooManyRequestsForCapacity`), so the gold marts were materialized into OneLake through a Fabric **Warehouse** using **non-Spark T-SQL** — `CREATE TABLE AS SELECT * FROM OPENROWSET(...)` over the generated Parquet — which lands the *same* Delta tables the Direct Lake model reads. The data, the model, and the numbers above are all real and live.
 
 ---
 

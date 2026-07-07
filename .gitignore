@@ -4,6 +4,7 @@ __pycache__/
 *.py[cod]
 .ruff_cache/
 capacity/*.json
+data/_gold/
 
 # internal planning blueprint (not part of the shipped repo)
 04-Microsoft-Fabric-End-to-End.md
